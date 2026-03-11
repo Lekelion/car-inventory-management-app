@@ -1,0 +1,22 @@
+﻿@model A4_Full_Crud_App.Models.CarItem
+
+<h2>Confirm Delete</h2>
+
+<div class="alert alert-warning mt-3">
+    <p>Are you sure you want to delete this car?</p>
+</div>
+
+<div class="mb-3">
+    <strong>Make:</strong> @Model.Make <br />
+    <strong>Model:</strong> @Model.Model <br />
+    <strong>Year:</strong> @Model.Year <br />
+    <strong>Color:</strong> @Model.Color <br />
+    <strong>Price:</strong> @Model.Price.ToString("C") <br />
+    <strong>Electric:</strong> @(Model.IsElectric ? "Yes" : "No")
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
